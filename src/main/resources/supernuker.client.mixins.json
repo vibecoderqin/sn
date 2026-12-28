@@ -1,0 +1,10 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.supernuker.client.mixin",
+    "compatibilityLevel": "JAVA_25",
+    "client": ["MinecraftMixin", "LivingEntityMixin", "ConnectionMixin"],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}
