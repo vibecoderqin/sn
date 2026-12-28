@@ -1,4 +1,5 @@
 name: Publish SuperNuker release
+# Re-run the first publication after all verified payload fragments are committed.
 
 on:
   push:
