@@ -1,0 +1,52 @@
+name: Publish SuperNuker release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/publish-release.yml"
+      - ".release-staging/**"
+      - "release-notes/v1.0.0.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Reassemble and verify the supplied JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t fragments < <(find .release-staging -maxdepth 1 -type f -name 'part-*.b64' | LC_ALL=C sort)
+          test "${#fragments[@]}" -gt 0
+          mkdir -p release-dist
+          cat "${fragments[@]}" | base64 --decode > release-dist/supernuker-1.0.0.jar
+          test "$(wc -c < release-dist/supernuker-1.0.0.jar)" -eq 58864
+          echo "649bea538cb49d8092a52170816c9f1c2ea7473c21bfa30a1611450350e5f738  release-dist/supernuker-1.0.0.jar" | sha256sum --check
+
+      - name: Remove temporary encoded upload fragments
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm -r .release-staging
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Remove temporary release upload fragments"
+          git push origin HEAD:main
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          target_commitish: main
+          name: SuperNuker 1.0.0
+          body_path: release-notes/v1.0.0.md
+          files: release-dist/supernuker-1.0.0.jar
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          make_latest: true
