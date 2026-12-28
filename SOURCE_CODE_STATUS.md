@@ -1,7 +1,9 @@
 # Source code status
 
-The supplied file was `supernuker-1.0.0.jar`. Inspection of the archive found compiled `.class` files, Fabric metadata, mixin metadata, and language resources, but no Java source files, Gradle/Maven build scripts, or other original project files.
+The original SuperNuker source project has now been added to this repository.
 
-For that reason, the original source code cannot be added from the supplied artifact. This repository does not present decompiled or reverse-engineered output as the author's source code.
+The Java sources are under `src/client/java/`. Fabric metadata, mixin configuration, and English/Russian language resources are under `src/main/resources/`. The Gradle project files are `build.gradle`, `settings.gradle`, and `gradle.properties`.
 
-To publish the source alongside the release, provide the original project directory (including its source tree and build files). It can then be added without misrepresenting generated code as the original source.
+The imported Java files and resource files were checked against the upstream repository tree and their Git blob IDs match exactly. The source project did not contain a Gradle Wrapper. The Gradle build file was corrected to declare Fabric Loader and Fabric API as mod dependencies and to include the Minecraft 26.2-compatible owo-lib dependency.
+
+See [UPSTREAM_SOURCE.md](UPSTREAM_SOURCE.md) for the source origin and commit reference, and the README for build instructions.
